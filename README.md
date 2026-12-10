@@ -2,13 +2,16 @@
 
 Version 1.0.0 · Blender 5.3+
 
-![Material Cleanup & Merge with the Desk Dial demo](media/Desk_Dial_Hero.png)
 
 **A Blender add-on to merge duplicate materials, remove unused slots and batch rename across all scenes.**
 
 Imported a model or duplicated a scene and ended up with `Material.001`, `Material.002` or more? Clean up the entire .blend from one sidebar, whether it is a product model, an architectural scene or an asset library. For industrial design, Auto Rename uses name and shader clues to organize materials by family and finish.
 
-**Requires Blender 5.3 or later.** Open the 3D View sidebar with **N**, select **CMF**, and press **Scan Materials**. For ZIP installation: **Preferences → Add-ons → Install from Disk**, then select the original ZIP. Restart Blender if switching editions or replacing an older install.
+![Desk Dial demo: 10 materials became 7 and three unused slots were cleared](media/Material_Cleanup_Workflow.png)
+
+*Desk Dial smoke test, Blender 5.3: two scenes scanned, three numbered copies merged, three unused slots removed. Selected rows shown.*
+
+**Requires Blender 5.3 or later.** Open the 3D View sidebar with **N**, select **Material Cleanup**, and press **Scan Materials**. For ZIP installation: **Preferences → Add-ons → Install from Disk**, then select the original ZIP. Restart Blender if switching editions or replacing an older install.
 
 - **Find in Scenes:** scan the entire file and locate materials used in other scenes.
 - **Replace with Active:** check source materials, click the replacement, then apply.
@@ -21,7 +24,7 @@ Cleanup and deletion change the current .blend. Test on a copy, check the result
 
 Optional direct AI review requires a personal OpenAI API key and separate API billing. The add-on honors Blender’s Allow Online Access preference. It sends only the displayed evidence after you press **Send to OpenAI**, not raw material names, files or images.
 
-Try the [Desk Dial sample](examples/Desk_Dial_CMF_Demo.blend) before running bulk cleanup on a production file. Download the installable ZIP from this repository’s Releases page, not GitHub’s source archive.
+Try the [Desk Dial sample](examples/Desk_Dial_CMF_Demo.blend) and see the [original render](media/Desk_Dial_Hero.png) before running bulk cleanup on a production file. Download the installable ZIP from this repository’s Releases page, not GitHub’s source archive.
 
 [한국어 안내](README_KO.md)
 

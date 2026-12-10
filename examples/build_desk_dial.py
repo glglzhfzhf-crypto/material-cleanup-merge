@@ -66,7 +66,7 @@ alt.world=s.world
 alt_cam=s.camera.copy();alt_cam.data=s.camera.data.copy();alt_cam.location=(1.5,-4,4);point(alt_cam,(0,0,.3));alt_cam.data.ortho_scale=4.2;alt.collection.objects.link(alt_cam);alt.camera=alt_cam
 for ob in list(s.objects):
     if ob.type=='LIGHT':alt.collection.objects.link(ob)
-help=bpy.data.texts.new('START HERE · Desk Dial');help.write('MATERIAL CLEANUP & MERGE / DESK DIAL\nOriginal, unbranded demonstration.\n\n01  N sidebar > CMF > Scan Materials\n02  Find in Scenes on Plastic - Satin.002 to locate the detail scene\n03  Check Plastic - Satin.001, Plastic - Satin.002 and Metal - Satin.001\n04  Merge Numbered: the .001 and .002 rows should consolidate\n05  Clean Unused Slots: remove Plastic - Test Finish from each housing\n\nThe render should stay the same. Work on a copy of this demo.\n')
+help=bpy.data.texts.new('START HERE · Desk Dial');help.write('MATERIAL CLEANUP & MERGE / DESK DIAL\nOriginal, unbranded demonstration.\n\n01  N sidebar > Material Cleanup > Scan Materials\n02  Find in Scenes on Plastic - Satin.002 to locate the detail scene\n03  Check Plastic - Satin.001, Plastic - Satin.002 and Metal - Satin.001\n04  Merge Numbered: the .001 and .002 rows should consolidate\n05  Clean Unused Slots: remove Plastic - Test Finish from each housing\n\nThe render should stay the same. Work on a copy of this demo.\n')
 bpy.ops.object.select_all(action='DESELECT')
 stem1.select_set(True);bpy.context.view_layer.objects.active=stem1
 for screen_area in bpy.context.screen.areas if bpy.context.screen else ():
