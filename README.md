@@ -1,19 +1,35 @@
 # Material Cleanup & Merge
 
-**A Blender add-on for merging duplicate materials, removing unused slots and batch renaming across all scenes.**
+Version 1.0.0 · Blender 5.3+
 
-Imported a model or duplicated a scene and ended up with `Material.001`, `Material.002` and more? Clean up the whole .blend from one sidebar. It is built for product models, architectural scenes and asset libraries.
+![Material Cleanup & Merge with the Desk Dial demo](media/Desk_Dial_Hero.png)
 
-## What it does
+**A Blender add-on to merge duplicate materials, remove unused slots and batch rename across all scenes.**
 
-- **Find in Scenes:** locate where a material is used across the entire file.
-- **Merge Numbered:** consolidate `.001` and `.002` copies. Review them before merging, because matching names do not guarantee identical shaders.
-- **Replace with Active:** swap checked materials for one chosen material.
-- **Clean Unused Slots:** remove unassigned mesh slots while keeping the material datablocks.
-- **Auto Rename:** standardize render names by material family and finish, for example `Plastic - Satin`. The add-on does not edit the shader.
+Imported a model or duplicated a scene and ended up with `Material.001`, `Material.002` or more? Clean up the entire .blend from one sidebar, whether it is a product model, an architectural scene or an asset library. For industrial design, Auto Rename uses name and shader clues to organize materials by family and finish.
 
-## Requirements and installation
+**Requires Blender 5.3 or later.** Open the 3D View sidebar with **N**, select **CMF**, and press **Scan Materials**. For ZIP installation: **Preferences → Add-ons → Install from Disk**, then select the original ZIP. Restart Blender if switching editions or replacing an older install.
 
-Blender 5.3 or later. Install the add-on ZIP from GitHub Releases, then open the 3D View sidebar with **N → CMF → Scan Materials**. Save a copy before bulk changes. GitHub source archives are not installable add-on ZIPs.
+- **Find in Scenes:** scan the entire file and locate materials used in other scenes.
+- **Replace with Active:** check source materials, click the replacement, then apply.
+- **Merge Numbered:** consolidate names such as `Plastic - Satin.001`. It is a name-based operation; check that the materials are intended to match.
+- **Clean Unused Slots:** remove mesh material slots with no face assignment. Linked and modifier-dependent slots are left alone when cleanup cannot be verified.
+- **Auto Rename:** suggest consistent CMF names from name and shader evidence. It does not edit shaders.
+- **Clipboard review:** optionally copy neutral evidence for review outside Blender and paste back JSON suggestions. Review and apply them explicitly.
 
-The private v1.9.0 install ZIP and original Desk Dial demo are being staged.
+Cleanup and deletion change the current .blend. Test on a copy, check the result, then save manually. The add-on does not save your file automatically.
+
+Optional direct AI review requires a personal OpenAI API key and separate API billing. The add-on honors Blender’s Allow Online Access preference. It sends only the displayed evidence after you press **Send to OpenAI**, not raw material names, files or images.
+
+Try the [Desk Dial sample](examples/Desk_Dial_CMF_Demo.blend) before running bulk cleanup on a production file. Download the installable ZIP from this repository’s Releases page, not GitHub’s source archive.
+
+[한국어 안내](README_KO.md)
+
+## AI-assisted material naming (optional)
+
+AI Review summarizes shader-node evidence such as roughness, metallic, transmission, coat, bump and normal maps, plus generalized usage clues when available. It suggests a material family, finish and feature, for example `Plastic - Satin - Bump`, with a reason. Review the suggestions before applying them individually or in bulk. This changes names and categories, not shader nodes, and does not identify exact manufacturing grades. If the evidence is unclear, keep the existing name.
+
+- **Direct OpenAI review (GitHub edition):** enable Blender's online access, set your own OpenAI API key, and click **Send to OpenAI**. API billing is separate from ChatGPT. The request sends summarized evidence, not your .blend file, images, raw material names or file paths.
+- **Manual review without an API key:** copy the review prompt to your chat, then paste the returned JSON into Blender. Core cleanup and local Auto Rename run without AI or an API key.
+
+License: GNU GPL v3 or later. See LICENSE.
